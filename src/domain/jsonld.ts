@@ -28,7 +28,7 @@ export function buildOrganizationAndLocalBusinessJsonLd(settings: {
           "@type": "ContactPoint",
           telephone: settings.publicPhone,
           contactType: "customer service",
-          areaServed: "BR",
+          
           availableLanguage: "Portuguese",
         },
       },
@@ -36,6 +36,7 @@ export function buildOrganizationAndLocalBusinessJsonLd(settings: {
         "@type": "Store",
         "@id": `${SITE_URL}/#localbusiness`,
         name: settings.storeName,
+        parentOrganization: { "@id": `${SITE_URL}/#organization` },
         description:
           "Matérias-primas, essências, bases glicerinadas, ceras vegetais e acessórios para fabricação artesanal de perfumes, sabonetes e velas aromáticas em Suzano/SP.",
         url: SITE_URL,
@@ -50,7 +51,7 @@ export function buildOrganizationAndLocalBusinessJsonLd(settings: {
         },
         openingHoursSpecification: [{
           "@type": "OpeningHoursSpecification",
-          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
           opens: "09:00",
           closes: "18:30",
         }],
