@@ -227,6 +227,7 @@ export default async function HomePage() {
           </div>
         </section>
 
+        <section className="mx-auto max-w-7xl px-4 py-8"><h2 className="font-serif text-2xl font-semibold">Materiais e encomendas em Suzano</h2><ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{[["/essencias-aromaticas","Essências aromáticas"],["/materiais-para-velas","Materiais para velas"],["/materiais-para-sabonetes","Materiais para sabonetes"],["/materiais-para-aromatizadores","Materiais para aromatizadores"],["/frascos-e-embalagens","Frascos e embalagens"],["/encomendas-personalizadas","Encomendas personalizadas"]].map(([href,label])=><li key={href}><Link className="text-oliva underline" href={href}>{label}</Link></li>)}</ul></section>
         {/* 3. PRODUTOS EM DESTAQUE */}
         <section className="border-y border-dourado/20 bg-creme/45 py-16 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
