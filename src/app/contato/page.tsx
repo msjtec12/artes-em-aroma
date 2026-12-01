@@ -140,7 +140,7 @@ export default async function ContactPage() {
                     <span>
                       <strong>Horário de funcionamento:</strong>
                       <br />
-                      {"Segunda a sexta: 9h às 18h30 | Sábado: consulte o horário de funcionamento | Domingo: fechado"}
+                      {"Segunda a sábado: 9h às 18h30 | Domingo: fechado"}
                     </span>
                   </p>
                   <p className="flex items-center gap-2">
