@@ -129,7 +129,7 @@ export function Footer() {
             <p className="flex items-start gap-2.5">
               <Clock className="mt-0.5 h-4 w-4 shrink-0 text-oliva" />
               <span className="text-xs">
-                Segunda a sexta: 9h às 18h30 | Sábado: consulte o horário | Domingo: fechado
+                Segunda a sábado: 9h às 18h30 | Domingo: fechado
               </span>
             </p>
           </div>
