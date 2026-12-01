@@ -19,37 +19,37 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: `${SITE_URL}/`,
-      lastModified: new Date(),
+
       changeFrequency: "daily",
       priority: 1.0,
     },
     {
       url: `${SITE_URL}/produtos`,
-      lastModified: new Date(),
+
       changeFrequency: "daily",
       priority: 0.9,
     },
     {
       url: `${SITE_URL}/guias`,
-      lastModified: new Date(),
+
       changeFrequency: "weekly",
       priority: 0.8,
     },
     {
       url: `${SITE_URL}/sobre`,
-      lastModified: new Date(),
+
       changeFrequency: "monthly",
       priority: 0.7,
     },
     {
       url: `${SITE_URL}/duvidas`,
-      lastModified: new Date(),
+
       changeFrequency: "weekly",
       priority: 0.8,
     },
     {
       url: `${SITE_URL}/contato`,
-      lastModified: new Date(),
+
       changeFrequency: "monthly",
       priority: 0.8,
     },
@@ -70,5 +70,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.75,
   }));
 
-  return [...staticRoutes, ...productRoutes, ...guideRoutes];
+  const segmentRoutes = ["essencias-aromaticas","materiais-para-velas","materiais-para-sabonetes","materiais-para-aromatizadores","frascos-e-embalagens","encomendas-personalizadas"].map(slug => ({url: `${SITE_URL}/${slug}`}));
+  return [...staticRoutes, ...segmentRoutes, ...productRoutes, ...guideRoutes];
 }
