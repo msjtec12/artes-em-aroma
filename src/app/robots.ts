@@ -12,11 +12,8 @@ export default function robots(): MetadataRoute.Robots {
           "/admin",
           "/admin/",
           "/api/",
-          "/sacola",
-          "/*?q=*",
-          "/*?sort=*",
-          "/*?minPrice=*",
-          "/*?maxPrice=*",
+          // Filtered catalog and cart pages must remain crawlable so the
+          // crawler sees their existing noindex metadata and headers.
         ],
       },
     ],

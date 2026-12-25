@@ -9,18 +9,16 @@ import { asc, eq } from "drizzle-orm";
 import { buildBreadcrumbJsonLd, buildFaqPageJsonLd } from "@/domain/jsonld";
 import { HelpCircle, ArrowRight } from "lucide-react";
 
-const SITE_URL = "https://artesemaroma.konnexy.com.br";
+import { buildPublicPageMetadata } from "@/domain/page-metadata";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPublicPageMetadata({
   title: "Dúvidas Frequentes sobre Essências, Velas e Sabonetes em Suzano",
   description:
     "Respostas diretas sobre onde comprar essências em Suzano, materiais para velas e sabonetes artesanais, diferença entre essência e óleo essencial e como pedir pelo WhatsApp.",
-  alternates: {
-    canonical: `${SITE_URL}/duvidas`,
-  },
-};
+  path: "/duvidas",
+});
 
 export default async function FaqPage() {
   await ensureDatabaseInitialized();

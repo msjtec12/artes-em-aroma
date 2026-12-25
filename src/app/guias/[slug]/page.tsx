@@ -16,7 +16,7 @@ import {
   BookOpen,
 } from "lucide-react";
 
-const SITE_URL = "https://artesemaroma.konnexy.com.br";
+import { buildPublicPageMetadata } from "@/domain/page-metadata";
 
 export async function generateMetadata({
   params,
@@ -26,16 +26,14 @@ export async function generateMetadata({
   const { slug } = await params;
   const guide = EDITORIAL_GUIDES.find((g) => g.slug === slug);
   if (!guide) {
-    return { title: "Guia não encontrado" };
+    return { title: "Guia não encontrado", robots: { index: false, follow: false } };
   }
 
-  return {
+  return buildPublicPageMetadata({
     title: guide.title,
     description: guide.mainAnswer,
-    alternates: {
-      canonical: `${SITE_URL}/guias/${guide.slug}`,
-    },
-  };
+    path: `/guias/${guide.slug}`,
+  });
 }
 
 export default async function GuideDetailPage({
