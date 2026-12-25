@@ -7,16 +7,14 @@ import { EDITORIAL_GUIDES } from "@/domain/guides";
 import { buildBreadcrumbJsonLd } from "@/domain/jsonld";
 import { BookOpen, ArrowRight, CheckCircle2 } from "lucide-react";
 
-const SITE_URL = "https://artesemaroma.konnexy.com.br";
+import { buildPublicPageMetadata } from "@/domain/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPublicPageMetadata({
   title: "Guias de Criação Artesanal: Velas, Sabonetes e Aromatizadores",
   description:
     "Conteúdo técnico e prático da Artes em Aroma: como escolher essência para velas, diferenças entre famílias olfativas, materiais básicos para sabonetes e tipos de ceras.",
-  alternates: {
-    canonical: `${SITE_URL}/guias`,
-  },
-};
+  path: "/guias",
+});
 
 export default function GuidesIndexPage() {
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([

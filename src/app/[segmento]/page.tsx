@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { buildPublicPageMetadata } from "@/domain/page-metadata";
+import { buildBreadcrumbJsonLd } from "@/domain/jsonld";
 
 const pages = [
   [
@@ -59,16 +61,17 @@ export function generateStaticParams() { return pages.map(([segmento]) => ({ seg
 export async function generateMetadata({params}: Props): Promise<Metadata> {
  const {segmento}=await params;
  const page=pages.find(p=>p[0]===segmento);
- if(!page) return {};
+ if(!page) return { title: "Página não encontrada", robots: { index: false, follow: false } };
  const [slug,title,description]=page;
- return {title,description,alternates:{canonical:"/"+slug},openGraph:{title,description,url:"/"+slug}};
+ return buildPublicPageMetadata({title, description, path: "/"+slug});
 }
 export default async function SegmentPage({params}: Props) {
  const {segmento}=await params;
  const page=pages.find(p=>p[0]===segmento);
  if(!page) notFound();
- const [,title,description,filter,question,answer]=page;
- return <div className="flex min-h-screen flex-col"><Header/><main className="mx-auto w-full max-w-5xl flex-1 px-4 py-12">
+ const [slug,title,description,filter,question,answer]=page;
+ const breadcrumbJsonLd = buildBreadcrumbJsonLd([{name:"Início",path:"/"},{name:title,path:"/"+slug}]);
+ return <div className="flex min-h-screen flex-col"><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(breadcrumbJsonLd)}}/><Header/><main className="mx-auto w-full max-w-5xl flex-1 px-4 py-12">
  <nav aria-label="Breadcrumb" className="mb-6 text-sm"><Link href="/">Início</Link> / {title}</nav>
  <section className="rounded-3xl border border-dourado/30 bg-creme p-6 sm:p-10">
  <h1 className="font-serif text-4xl font-semibold">{title}</h1>

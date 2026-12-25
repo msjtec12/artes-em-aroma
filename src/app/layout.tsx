@@ -1,29 +1,8 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, DM_Sans, Caveat } from "next/font/google";
+import "./fonts.css";
 import "./globals.css";
 import { CartProvider } from "@/components/cart/CartContext";
 import { CartDrawer } from "@/components/cart/CartDrawer";
-
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-cormorant",
-  display: "swap",
-});
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-dm-sans",
-  display: "swap",
-});
-
-const caveat = Caveat({
-  subsets: ["latin"],
-  weight: ["500"],
-  variable: "--font-script",
-  display: "swap",
-});
 
 const SITE_URL = "https://artesemaroma.konnexy.com.br";
 
@@ -77,10 +56,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="pt-BR"
-      className={`${cormorant.variable} ${dmSans.variable} ${caveat.variable}`}
-    >
+    <html lang="pt-BR">
+      <head>
+        <link rel="preload" href="/fonts/7b89a4fd5e90ede0-s.p.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/13971731025ec697-s.p.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/ef0360dcf38d5c82-s.p.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      </head>
       <body className="min-h-screen bg-brancoQuente font-sans text-marrom antialiased">
         <CartProvider>
           {children}

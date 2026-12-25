@@ -11,7 +11,7 @@ import { asc, eq } from "drizzle-orm";
 import { buildBreadcrumbJsonLd } from "@/domain/jsonld";
 import { Search, SlidersHorizontal, Sparkles } from "lucide-react";
 
-const SITE_URL = "https://artesemaroma.konnexy.com.br";
+import { buildPublicPageMetadata, hasCatalogFilters } from "@/domain/page-metadata";
 
 // Catálogo depende do Neon em tempo de execução; não deve ser pré-renderizado no build.
 export const dynamic = "force-dynamic";
@@ -22,22 +22,13 @@ export async function generateMetadata({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }): Promise<Metadata> {
   const params = await searchParams;
-  const hasFilterParams = Boolean(
-    params.q || params.sort || params.minPrice || params.maxPrice || params.page
-  );
-
-  return {
+  return buildPublicPageMetadata({
     title: "Catálogo de Essências, Ceras para Velas e Bases em Suzano",
     description:
       "Encontre essências aromáticas, cera vegetal de coco, base glicerinada para sabonetes, pavios e frascos âmbar em Suzano/SP na Artes em Aroma.",
-    alternates: {
-      // Canonical aponta sempre para /produtos limpo para evitar páginas duplicadas por filtros e ordenação
-      canonical: `${SITE_URL}/produtos`,
-    },
-    robots: hasFilterParams
-      ? { index: false, follow: true }
-      : { index: true, follow: true },
-  };
+    path: "/produtos",
+    index: !hasCatalogFilters(params),
+  });
 }
 
 export default async function CatalogPage({

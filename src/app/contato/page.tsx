@@ -20,18 +20,16 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
-const SITE_URL = "https://artesemaroma.konnexy.com.br";
+import { buildPublicPageMetadata } from "@/domain/page-metadata";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPublicPageMetadata({
   title: "Localização e Contato em Suzano/SP | Loja Artes em Aroma",
   description:
     "Visite a Loja Artes em Aroma na Rua Rui Barbosa, 310, Vila Costa, Suzano/SP (CEP 08675-060). Telefone (11) 91077-1820, Instagram e informações de retirada.",
-  alternates: {
-    canonical: `${SITE_URL}/contato`,
-  },
-};
+  path: "/contato",
+});
 
 export default async function ContactPage() {
   await ensureDatabaseInitialized();

@@ -19,7 +19,7 @@ import { ShieldAlert, Sparkles, CheckCircle, Layers } from "lucide-react";
 import { db, ensureDatabaseInitialized } from "@/db";
 import { storeSettings } from "@/db/schema";
 
-const SITE_URL = "https://artesemaroma.konnexy.com.br";
+import { buildPublicPageMetadata } from "@/domain/page-metadata";
 
 export async function generateMetadata({
   params,
@@ -37,39 +37,27 @@ export async function generateMetadata({
 
   if (!product) {
     return {
-      title: "Produto não encontrado | Artes em Aroma",
+      title: "Produto não encontrado",
       robots: { index: false, follow: false },
     };
   }
 
   await ensureDatabaseInitialized();
   const [store] = await db.select().from(storeSettings).limit(1);
-  const canonical = `${SITE_URL}/produtos/${product.slug}`;
   const title =
     product.seoTitle || `${product.name} (${product.volumeOrWeight}) em Suzano`;
   const description =
     product.seoDescription || product.shortDescription || product.description;
 
-  return {
+  return buildPublicPageMetadata({
     title,
     description,
-    robots: store?.isDataConfirmedForPublication ? { index: true, follow: true } : { index: false, follow: true },
-    alternates: {
-      canonical,
-    },
-    openGraph: {
-      type: "website",
-      title,
-      description,
-      url: canonical,
-      images: [
-        {
-          url: product.images[0]?.url || "/images/prod-essencia-lavanda.svg",
-          alt: product.images[0]?.alt || product.name,
-        },
-      ],
-    },
-  };
+    path: `/produtos/${product.slug}`,
+    index: Boolean(store?.isDataConfirmedForPublication),
+    image: store?.isDataConfirmedForPublication && product.images[0]?.url
+      ? { url: product.images[0].url, alt: product.images[0].alt || product.name }
+      : undefined,
+  });
 }
 
 export default async function ProductDetailPage({

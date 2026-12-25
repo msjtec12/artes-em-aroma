@@ -8,18 +8,16 @@ import { siteContent, storeSettings } from "@/db/schema";
 import { buildBreadcrumbJsonLd } from "@/domain/jsonld";
 import { Sparkles, HeartHandshake, Palette, MapPin } from "lucide-react";
 
-const SITE_URL = "https://artesemaroma.konnexy.com.br";
+import { buildPublicPageMetadata } from "@/domain/page-metadata";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPublicPageMetadata({
   title: "Sobre a Loja Artes em Aroma | Perfumaria e Saboaria Artesanal em Suzano",
   description:
     "Conheça a Artes em Aroma em Suzano/SP: um espaço para quem deseja transformar criatividade em produtos aromáticos com variedade, inspiração e atendimento próximo.",
-  alternates: {
-    canonical: `${SITE_URL}/sobre`,
-  },
-};
+  path: "/sobre",
+});
 
 export default async function AboutPage() {
   await ensureDatabaseInitialized();
